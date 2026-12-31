@@ -1,6 +1,8 @@
 package fr.mathip.azplugin.bukkit.entity.appearance;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import org.bukkit.inventory.ItemStack;
@@ -133,12 +135,12 @@ public final class AZCosmeticEquipment {
         }
 
         public Builder itemMatchFlag(ItemMatchFlag flag) {
-            this.itemMatchFlags = List.of(flag);
+            this.itemMatchFlags = Collections.singletonList(flag);
             return this;
         }
 
         public Builder itemMatchFlag(ItemMatchFlag... flags) {
-            this.itemMatchFlags = List.of(flags);
+            this.itemMatchFlags = Collections.unmodifiableList(new ArrayList<>(Arrays.asList(flags)));
             return this;
         }
     }
